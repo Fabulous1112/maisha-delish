@@ -803,15 +803,22 @@ const WA="447823930527";
 const SECTIONS=[
  {id:"packages",title:"Food Packages",img:"img/celebration.jpg",alt:"Jollof spaghetti, chicken and beans with agoyin sauce",blurb:"Complete party trays, ready to serve.",items:[
    {id:"celebration",name:"The Ultimate Celebration Tray",incl:["Smokey jollof rice","Fried rice","Beans + agoyin sauce & plantain","Gizdodo","Jollof spaghetti","4 chicken","2 hake fish","2 fruit parfaits","2 shawarma","Box of grapes","Chocolate","Drink"],opts:[["Tray",190]]},
+   {id:"largechops",name:"Box of Large Chops",desc:"A full party box of samosas, spring rolls, puff puff, peppered meat skewers and spicy chicken, with dipping sauces.",opts:[["Box",200]]},
+   {id:"foilchops",name:"Box of Foil Chops",desc:"A foil tray of golden meat pies, rolls and puff puff, ready for any gathering.",opts:[["Tray",63]]},
+   {id:"jollofplates",name:"Smoky Jollof & Chicken Drumstick Plates",desc:"Event plates of smoky jollof with a chicken drumstick and plantain. Pictured: an order of 100 plates.",opts:[["Per plate",8.5]]},
+   {id:"piedrumstick",name:"Meat Pie & Drumstick Box",desc:"Two golden meat pies with a chicken drumstick and cucumber, packed one box per guest: ideal for events and office lunches.",opts:[["Per box",8.5]]},
    {id:"smallchopstray",name:"Maisha’s Small Chops Tray",desc:"A party favourite: golden puff puff, samosas, spring rolls and peppered meat, served with fresh cucumber and onions.",opts:[["Tray",60]]}
  ]},
  {id:"special",title:"Specialized Dishes",img:"img/dishes.jpg",alt:"Bowls of jollof rice, grilled chicken and ofada rice",blurb:"Signature plates and party dishes.",items:[
-   {id:"goatjollof",name:"Goat Meat Jollof or Suya Rice with Plantain",opts:[["Goat meat jollof",15.5],["Suya rice",15.5]]},
+   {id:"goatjollof",name:"Goat Meat Jollof or Suya Rice with Plantain",desc:"A 750ml portion of smoky jollof with tender goat meat, or suya-spiced rice, served with plantain.",opts:[["Goat meat jollof",15.5],["Suya rice",15.5]]},
+   {id:"jollofturkey",name:"Smokey Jollof, Turkey & Salad",desc:"Smoky party jollof with a piece of turkey and fresh coleslaw salad.",opts:[["Plate",10.5]]},
    {id:"friedrice",name:"Special Fried Rice with Plantain & Turkey",opts:[["Plate",15.5]]},
    {id:"coconut",name:"Coconut Rice with Plantain & Hake Fish",opts:[["Plate",18.5]]},
    {id:"spaghetti",name:"Jollof Spaghetti & Turkey",opts:[["Plate",15.5]]},
    {id:"shawarma",name:"Chicken Shawarma",desc:"Grilled wrap packed with seasoned chicken. Customise it with any filling of your choice: just tell us in your order notes.",opts:[["Each",5]]},
    {id:"beefpasta",name:"Loaded Beef Pasta & Drumsticks",desc:"Spiral pasta loaded with peppered beef strips and sausage, topped with two spicy chicken drumsticks.",opts:[["Plate",18]]},
+   {id:"vermicelli",name:"Vermicelli Rice Noodles",desc:"750ml of stir-fried rice noodles with mixed meat, prawns, vegetables and boiled eggs.",opts:[["750ml",16]]},
+   {id:"fishbbq",name:"Fish Barbecue, Garnished",desc:"Whole grilled fish in spicy pepper sauce, served with chips, cucumber and a pot of pepper sauce.",opts:[["Whole fish",50]]},
    {id:"seafood",name:"Luxury Seafood Pasta",opts:[["Order",70]]},
    {id:"moimoi",name:"Moi-Moi",desc:"4 plantain leaves",opts:[["Order",35]]},
    {id:"bbq",name:"3 Barbecue + Peppered Sauce",opts:[["Order",55]]}
@@ -829,7 +836,13 @@ const SECTIONS=[
    {id:"springroll",name:"Spring Rolls",desc:"Crunchy roll with mixed vegetables/chicken.",opts:[["Each",2],["Pleasure Box (10)",10]]},
    {id:"eggroll",name:"Egg Roll",desc:"Boiled egg wrapped in flaky dough.",opts:[["Each",2.5],["Pleasure Box (10)",25]]},
    {id:"fishroll",name:"Baked Fish Roll",desc:"Soft roll with spiced fish filling.",opts:[["Each",2.5],["Pleasure Box (10)",25]]},
+   {id:"sausagerolls",name:"Sausage Rolls (box of 30)",desc:"30 flaky sausage rolls in a sealed Maisha Delish box.",opts:[["Box of 30",55]]},
    {id:"piebananapack",name:"Meat Pie & Banana Bread Pack",desc:"Golden meat pies and soft banana bread together in one sealed pack, ready to share or gift.",ask:true}
+ ]},
+ {id:"frozen",title:"Frozen Packs",img:"img/frozen-banner.jpg",alt:"Trays of unbaked meat pies ready for freezing",blurb:"Packaged and sealed, ready to cook at home.",items:[
+   {id:"frozenpie",name:"Frozen Meat Pies (30)",desc:"30 packaged and sealed frozen meat pies, ready to bake at home.",opts:[["Pack of 30",60]]},
+   {id:"frozensamosa",name:"Frozen Samosas (60)",desc:"60 packaged and sealed frozen samosas, ready to fry at home.",opts:[["Pack of 60",60]]},
+   {id:"frozenspring",name:"Frozen Spring Rolls (60)",desc:"60 packed and sealed frozen spring rolls, ready to fry at home.",opts:[["Pack of 60",60]]}
  ]},
  {id:"sweet",title:"Sweet & Fried Treats",img:"img/chinchin.jpg",alt:"Tubs of chin chin",blurb:"Soft, sweet and crunchy, freshly made.",items:[
    {id:"puffpuff",name:"Puff Puff",desc:"Soft, sweet dough balls.",opts:[["Each",1],["10 for £10",10]]},
@@ -839,10 +852,11 @@ const SECTIONS=[
  {id:"cakes",title:"Cakes & Bakes",img:"img/cake.jpg",alt:"White birthday cake with gold crown topper",img2:"img/cupcakes.jpg",alt2:"Cupcakes with white frosting on a cake stand",blurb:"Cupcakes, banana bread and custom celebration cakes.",items:[
    {id:"cupcake",name:"Cupcakes",desc:"Moist sponge with buttercream frosting.",opts:[["Each",3]]},
    {id:"banana",name:"Banana Bread",desc:"Freshly baked, soft, with your preferred choice of toppings.",opts:[["Each",4]]},
+   {id:"festivecake",name:"Buttercream Celebration Cake",desc:"A tall cake finished in swirled buttercream, perfect for Christmas and special occasions.",opts:[["Cake",40]]},
    {id:"cake",name:"Birthday & Celebration Cakes",desc:"Custom cakes for birthdays and special occasions.",ask:true,askLabel:"Ask for a quote on WhatsApp",askMsg:"Hello Maisha Delish, I'd like a quote for a custom cake."}
  ]}
 ];
-const PHOTOS={celebration:"img/celebration.jpg",meatpie:"img/pies.jpg",puffpuff:"img/puffpuff.jpg",chinchin:"img/chinchin.jpg",banana:"img/bananabread.jpg",cake:"img/cake.jpg",springroll:"img/smallchops.jpg",samosa:"img/smallchops.jpg",cupcake:"img/cupcakes-daisy.jpg",coconut:"img/coconut-rice-fish.jpg",seafood:"img/seafood-pasta.jpg",bbq:"img/bbq-chicken.jpg",spaghetti:"img/spaghetti.jpg",gizdodo:"img/gizdodo.jpg",agoyin:"img/agoyin.jpg",beefpasta:"img/beef-pasta.jpg",smallchopstray:"img/small-chops-tray.jpg",eggroll:"img/egg-rolls.jpg",piebananapack:"img/pie-banana-pack.jpg",shawarma:"img/shawarma.jpg"};
+const PHOTOS={celebration:"img/celebration.jpg",meatpie:"img/pies.jpg",puffpuff:"img/puffpuff.jpg",chinchin:"img/chinchin.jpg",banana:"img/bananabread.jpg",cake:"img/cake.jpg",springroll:"img/smallchops.jpg",samosa:"img/smallchops.jpg",cupcake:"img/cupcakes-daisy.jpg",coconut:"img/coconut-rice-fish.jpg",seafood:"img/seafood-pasta.jpg",bbq:"img/bbq-chicken.jpg",spaghetti:"img/spaghetti.jpg",gizdodo:"img/gizdodo.jpg",agoyin:"img/agoyin.jpg",beefpasta:"img/beef-pasta.jpg",smallchopstray:"img/small-chops-tray.jpg",eggroll:"img/egg-rolls.jpg",piebananapack:"img/pie-banana-pack.jpg",shawarma:"img/shawarma.jpg",goatjollof:"img/goat-jollof.jpg",largechops:"img/large-chops-box.jpg",foilchops:"img/foil-chops-box.jpg",jollofplates:"img/jollof-drumstick-plates.jpg",piedrumstick:"img/pie-drumstick-box.jpg",jollofturkey:"img/jollof-turkey-salad.jpg",vermicelli:"img/vermicelli.jpg",fishbbq:"img/fish-barbecue.jpg",sausagerolls:"img/sausage-rolls.jpg",frozenpie:"img/frozen-meatpie.jpg",frozensamosa:"img/frozen-samosa.jpg",frozenspring:"img/frozen-springrolls.jpg",festivecake:"img/festive-cake.jpg"};
 const STOCK=new Set(["cupcake","coconut","seafood","bbq","spaghetti","gizdodo","agoyin","shawarma"]);
 const ITEMS={};SECTIONS.forEach(s=>s.items.forEach(i=>ITEMS[i.id]=i));
 const $=s=>document.querySelector(s);
